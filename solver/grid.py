@@ -279,12 +279,15 @@ class Grid:
 
         return randomPuzzle, actualPuzzle
         
-        # randomise a cell and make it None
-        # solve the puzzle with backtracking 
-        # if it has 1 solutionn keep the newly acquired None cell
-        # if it has >1 sols, restore the number and try a diff cell
-        # continue until a certain (randomised) threshold of cells have
-        # been removed
+
+    def addNumber(self,row,col,num):
+        if self.validCell2(num,row,col):
+            self.elements[row][col].value = num
+            self.updateGrid(row,col,num,True)
+            return True
+        else:
+            return False
+
            
 
 def matrix2grid(matrix):
@@ -304,7 +307,7 @@ def getPuzzle(difficulty):
     grid = Grid(9,9)
     randomPuzzle, actualPuzzle = grid.difficultySetting(difficulty)
 
-    return randomPuzzle, actualPuzzle
+    return randomPuzzle, actualPuzzle, grid
 
 def checkPuzzle(randomPuzzle,actualPuzzle):
     return randomPuzzle == actualPuzzle

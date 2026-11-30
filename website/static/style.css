@@ -32,7 +32,10 @@ body {
     font-family: Arial;
     color: Black;
     text-align: center;
-    margin-top: 5px;
+    margin-top: 0px;
+
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 
@@ -40,6 +43,7 @@ body {
     display: flex;
     justify-content: center;
     gap: 20px;
+    margin-top: 50px;
 }
 
 .diff_buttons a{
@@ -117,6 +121,18 @@ body {
     background-color: var(--cell-colour);
     border: 1px solid black;
 
+    display: flex;
+    font-size: clamp(30px, 4vw, 40px);
+    font-family: Arial;
+    
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-weight: bold;
+
+    user-select: none;
+    -webkit-user-select: none;
+
 }
 
 
@@ -162,6 +178,9 @@ body {
     align-items: center;
     text-decoration: none;
     font-weight: bold;
+
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .np-modes .np-spacer{
@@ -197,13 +216,16 @@ body {
     border-radius: 4px;
 
     display: flex;
-    font-size: 17px;
+    font-size: clamp(20px, 4vw, 20px);
     font-family: Arial;
     
     justify-content: center;
     align-items: center;
     text-decoration: none;
     font-weight: bold;
+
+    user-select: none;
+    -webkit-user-select: none;
 
 
 }

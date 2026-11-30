@@ -1,6 +1,11 @@
 const cells = document.querySelectorAll('.grid-item'); // r:nodelist & finds all classes named grid-item
 const nums = document.querySelectorAll('.np-number-item')
 
+
+let selectedCell = null; // stores cell clicked
+let selectedNumber = null; // stores number chosen
+
+
 const rows = {
     0: [0, 1, 2, 3, 4, 5, 6, 7, 8],
     1: [9, 10, 11, 12, 13, 14, 15, 16, 17],
@@ -77,6 +82,37 @@ function addNumber(event){
     const number_clicked = Array.from(nums).indexOf(event.target) + 1;
     console.log(number_clicked);
 }
+
+cells.forEach( cell => {
+    cell.addEventListener("click", function() {
+        selectedCell = cell
+    });
+})
+
+nums.forEach( button => {
+    button.addEventListener("click", function() {
+        selectedNumber = button.dataset.number;
+
+        if (selectedCell != null && !selectedCell.classList.contains("original")){
+            selectedCell.textContent = selectedNumber;
+
+            const row = selectedCell.dataSet.row;
+            const col = selectedCell.dataSet.col;
+
+            const move = `${row}-${col}-${selectedNumber}`;
+
+            fetch('/move', {
+                method: 'POST',
+                headers: {'Content-Type': 'str: row-col-num'},
+                body: move
+            });
+        
+        };
+    });
+});
+
+
+
 
 
 cells.forEach(cell => {
