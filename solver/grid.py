@@ -185,14 +185,17 @@ class Grid:
 
         return False
 
-    def visualMatrix(self):
+    def visualMatrix(self, showzeros = False):
         visual_matrix = []
         for row in range(self.height):
             visual_row = []
             for col in range(self.width):
                 cell = self.elements[row][col]
-                if cell.value == None:
-                    visual_row.append(0)
+                if showzeros:
+                    if cell.value == None:
+                        visual_row.append(0)
+                    else:
+                        visual_row.append(cell.value)
                 else:
                     visual_row.append(cell.value)
 
@@ -252,10 +255,14 @@ class Grid:
 
         elif difficulty == 'hard':
             removing_number = 56
+        else:
+            raise ValueError("Invalid difficulty")
 
         removing_number += random.choice(plus_or_minus)
 
         self.generatePuzzle()
+        randomPuzzle = self.visualMatrix().copy()
+        
 
         for current_row, current_col in cells_to_visit[:removing_number]:
 
@@ -268,7 +275,9 @@ class Grid:
                 self.elements[current_row][current_col].value = current_val
                 self.updateGrid(current_row, current_col, current_val, True)
 
-        return self
+        actualPuzzle = self.visualMatrix().copy()
+
+        return randomPuzzle, actualPuzzle
         
         # randomise a cell and make it None
         # solve the puzzle with backtracking 
@@ -276,9 +285,7 @@ class Grid:
         # if it has >1 sols, restore the number and try a diff cell
         # continue until a certain (randomised) threshold of cells have
         # been removed
-        
-        
-    
+           
 
 def matrix2grid(matrix):
     new_matrix = []
@@ -293,4 +300,14 @@ def matrix2grid(matrix):
 
 
     
-    
+def getPuzzle(difficulty):
+    grid = Grid(9,9)
+    randomPuzzle, actualPuzzle = grid.difficultySetting(difficulty)
+
+    return randomPuzzle, actualPuzzle
+
+def checkPuzzle(randomPuzzle,actualPuzzle):
+    return randomPuzzle == actualPuzzle
+
+
+

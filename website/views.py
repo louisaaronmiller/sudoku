@@ -1,5 +1,6 @@
 from flask import Blueprint
 from flask import render_template
+from solver.grid import getPuzzle
 
 
 views = Blueprint('views', __name__)
@@ -12,8 +13,11 @@ def home():
 
 @views.route('/sudoku/<difficulty>')
 def sudokupage(difficulty):
+    randomPuzzle, actualPuzzle = getPuzzle(difficulty)
 
-    return render_template("sudoku.html", difficulty=difficulty)
+    return render_template("sudoku.html", difficulty=difficulty,
+                            randomPuzzle= randomPuzzle,
+                            actualPuzzle = actualPuzzle)
 
 @views.route('/solver')
 def solverpage():

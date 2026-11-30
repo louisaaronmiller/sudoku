@@ -18,10 +18,14 @@
 
         <div class = "grid-container">
 
-            {% for i in range(81) %}
+            {% for row in actualPuzzle %}
+                {% for value in row %}
 
-                <div class = "grid-item"></div>
+                <div class = "grid-item">
+                    {{ value if value is not none else '' }}
+                </div>
 
+                {% endfor %}
             {% endfor %}
 
         </div>
