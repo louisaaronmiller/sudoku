@@ -1,10 +1,10 @@
 const cells = document.querySelectorAll('.grid-item'); // r:nodelist & finds all classes named grid-item
 const nums = document.querySelectorAll('.np-number-item')
 
-
 let selectedCell = null; // stores cell clicked
 let selectedNumber = null; // stores number chosen
 
+const incorrectCellColour = "rgba(204, 36, 29, 0.7)" 
 
 const rows = {
     0: [0, 1, 2, 3, 4, 5, 6, 7, 8],
@@ -49,7 +49,10 @@ function HighlightClick(event){
 
     // will reset all back to original colour - check performance
     cells.forEach(cell => {
+        if (cell.style.backgroundColor === incorrectCellColour) {
+        } else {
         cell.style.backgroundColor = '';
+        }
     });
 
 
@@ -64,16 +67,28 @@ function HighlightClick(event){
     const blockCells = blocks[blockIndex];
 
     rowCells.forEach(i => {
+        if (cells[i].style.backgroundColor === incorrectCellColour) {
+        // doing nothing
+    } else {
         cells[i].style.backgroundColor = "#D5D0C5";
+    }
     });
 
     colCells.forEach(i => {
+    if (cells[i].style.backgroundColor === incorrectCellColour) {
+        // doing nothing
+    } else {
         cells[i].style.backgroundColor = "#D5D0C5";
+    }
     });
 
     blockCells.forEach(i => {
+        if (cells[i].style.backgroundColor === incorrectCellColour) {
+        // doing nothing
+    } else {
         cells[i].style.backgroundColor = "#D5D0C5";
-    })
+    }
+    });
 
     event.target.style.backgroundColor = "#d79921";
 }
@@ -112,8 +127,11 @@ nums.forEach( button => {
 
             if (result === "correct") {
                 console.log("Move was a success");
+
+
             } else {
                 console.log("Move was unsuccessful");
+                selectedCell.style.backgroundColor = incorrectCellColour // eventually do more
             }
             
         });
