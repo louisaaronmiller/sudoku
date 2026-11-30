@@ -19,12 +19,13 @@
         <div class = "grid-container">
 
             {% for row in actualPuzzle %}
+                {% set row_index = loop.index0 %}
                 {% for value in row %}
 
                 <div class = "grid-item {% if value is not none %}original{% endif %}" 
                 data-index = "{{loop.index0}}" 
                 data-row="{{ row_index }}"
-                data-col="{{ col_index }}">
+                data-col="{{ loop.index0 }}">
                     {{ value if value is not none else '' }}
                 </div>
 

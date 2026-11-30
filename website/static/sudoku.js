@@ -96,16 +96,27 @@ nums.forEach( button => {
         if (selectedCell != null && !selectedCell.classList.contains("original")){
             selectedCell.textContent = selectedNumber;
 
-            const row = selectedCell.dataSet.row;
-            const col = selectedCell.dataSet.col;
+            const row = selectedCell.dataset.row;
+            const col = selectedCell.dataset.col;
 
             const move = `${row}-${col}-${selectedNumber}`;
 
             fetch('/move', {
                 method: 'POST',
-                headers: {'Content-Type': 'str: row-col-num'},
+                headers: {'Content-Type': 'text/plain'},
                 body: move
-            });
+            })
+
+        .then( response => {console.log("HTTP status:", response.status); return response.text()})
+        .then(result => {
+
+            if (result === "correct") {
+                console.log("Move was a success");
+            } else {
+                console.log("Move was unsuccessful");
+            }
+            
+        });
         
         };
     });
