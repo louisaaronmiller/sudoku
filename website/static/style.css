@@ -229,3 +229,11 @@ body {
 
 
 }
+
+.grid-item.original {
+    background-color: rgba(168, 153, 132, 0.8)
+}
+
+.grid-item.incorrect-cell {
+    background-color: rgba(204, 36, 29, 0.7);
+}

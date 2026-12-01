@@ -5,6 +5,7 @@ let selectedCell = null; // stores cell clicked
 let selectedNumber = null; // stores number chosen
 
 const incorrectCellColour = "rgba(204, 36, 29, 0.7)" 
+const originalCellColour = "rgba(168, 153, 132, 0.8)"
 
 const rows = {
     0: [0, 1, 2, 3, 4, 5, 6, 7, 8],
@@ -49,9 +50,9 @@ function HighlightClick(event){
 
     // will reset all back to original colour - check performance
     cells.forEach(cell => {
-        if (cell.style.backgroundColor === incorrectCellColour) {
-        } else {
-        cell.style.backgroundColor = '';
+        if (!cell.classList.contains("incorrect-cell") &&
+            !cell.classList.contains("original")) {
+            cell.style.backgroundColor = '';
         }
     });
 
@@ -67,30 +68,30 @@ function HighlightClick(event){
     const blockCells = blocks[blockIndex];
 
     rowCells.forEach(i => {
-        if (cells[i].style.backgroundColor === incorrectCellColour) {
-        // doing nothing
-    } else {
-        cells[i].style.backgroundColor = "#D5D0C5";
-    }
+        if (!cells[i].classList.contains("incorrect-cell") &&
+            !cells[i].classList.contains("original")) {
+            cells[i].style.backgroundColor = "#D5D0C5";
+        }
     });
 
     colCells.forEach(i => {
-    if (cells[i].style.backgroundColor === incorrectCellColour) {
-        // doing nothing
-    } else {
-        cells[i].style.backgroundColor = "#D5D0C5";
-    }
+        if (!cells[i].classList.contains("incorrect-cell") &&
+            !cells[i].classList.contains("original")) {
+            cells[i].style.backgroundColor = "#D5D0C5";
+        }
     });
 
     blockCells.forEach(i => {
-        if (cells[i].style.backgroundColor === incorrectCellColour) {
-        // doing nothing
-    } else {
-        cells[i].style.backgroundColor = "#D5D0C5";
-    }
+        if (!cells[i].classList.contains("incorrect-cell") &&
+            !cells[i].classList.contains("original")) {
+            cells[i].style.backgroundColor = "#D5D0C5";
+        }
     });
 
-    event.target.style.backgroundColor = "#d79921";
+    if (!event.target.classList.contains("incorrect-cell") &&
+        !event.target.classList.contains("original")) {
+        event.target.style.backgroundColor = "#d79921";
+    }
 }
 
 function addNumber(event){
@@ -131,7 +132,8 @@ nums.forEach( button => {
 
             } else {
                 console.log("Move was unsuccessful");
-                selectedCell.style.backgroundColor = incorrectCellColour // eventually do more
+                selectedCell.style.backgroundColor = '';
+                selectedCell.classList.add("incorrect-cell"); // eventually do more
             }
             
         });
